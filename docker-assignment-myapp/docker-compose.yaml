@@ -1,0 +1,30 @@
+version: '3.9'
+services:
+  db:
+    image: postgres:latest
+    container_name: myapp-db
+    environment:
+      POSTGRES_PASSWORD: pgpass
+      POSTGRES_DB: mydb
+    volumes:
+      - myapp-db:/var/lib/postgresql/data
+    networks:
+      - myapp-network
+    restart: unless-stopped
+
+  web:
+    image: httpd:latest
+    container_name: myapp-web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./html:/usr/local/apache2/htdocs/
+    networks:
+      - myapp-network
+    restart: unless-stopped
+
+volumes:
+  myapp-db:
+
+networks:
+  myapp-network:
